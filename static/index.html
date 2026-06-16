@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Planner</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app">
+    <button id="lang-toggle" class="lang-toggle" title="Switch language">EN</button>
+
+    <!-- HOME VIEW -->
+    <div id="view-home">
+      <div class="home-container">
+        <h1 class="home-title">Планувальник подорожей</h1>
+        <p class="home-subtitle">Plan your perfect walking tour</p>
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="city-search" class="search-input" placeholder="Search for a city..." autocomplete="off" />
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+        <div id="trips-section">
+          <div class="trips-header"><h2>My Trips</h2></div>
+          <div id="trips-list" class="trips-list"></div>
+          <div id="no-trips" class="empty-state">No saved trips yet. Search a city to start planning!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPLORE VIEW -->
+    <div id="view-explore" class="hidden">
+      <div id="explore-sidebar">
+        <!-- Top: fixed controls -->
+        <div id="explore-controls">
+          <div class="sidebar-header">
+            <button id="back-home-btn" class="btn-icon" title="Back">&larr;</button>
+            <div>
+              <div id="explore-city-name" class="city-name"></div>
+              <div id="trip-count" class="trip-count">0 stops added</div>
+            </div>
+          </div>
+
+          <div id="trip-stops-list"></div>
+
+          <div class="category-section">
+            <label class="section-label">Filter categories</label>
+            <div id="category-filters"></div>
+          </div>
+        </div>
+
+        <!-- Middle: scrollable suggestions -->
+        <div id="suggestions-panel">
+          <div id="suggestions-header">
+            <h3>Recommended Places</h3>
+            <button id="load-more-btn" class="btn-secondary btn-sm">Refresh</button>
+          </div>
+          <div id="suggestions-list"></div>
+          <div id="suggestions-loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Finding places...</p>
+          </div>
+          <div id="suggestions-empty" class="hidden">
+            <p>No more places found nearby. Try different categories or press Refresh.</p>
+          </div>
+        </div>
+
+        <!-- Bottom: sticky finish button -->
+        <div id="finish-bar" class="hidden">
+          <button id="finish-btn" class="btn-primary">Review & Save Trip</button>
+        </div>
+      </div>
+
+      <div id="explore-map"></div>
+    </div>
+
+    <!-- TRIP REVIEW VIEW -->
+    <div id="view-trip" class="hidden">
+      <div id="trip-sidebar">
+        <div class="sidebar-header">
+          <button id="back-explore-btn" class="btn-icon" title="Add more stops">&larr;</button>
+          <div>
+            <h2 id="trip-name-display">Your Trip</h2>
+            <div id="trip-summary"></div>
+          </div>
+        </div>
+
+        <div id="review-stops-list"></div>
+
+        <div class="trip-actions">
+          <button id="add-more-btn" class="btn-secondary">+ Add More Stops</button>
+          <div class="save-row">
+            <input type="text" id="trip-name-input" placeholder="Name your trip..." />
+            <button id="save-trip-btn" class="btn-primary">Save</button>
+          </div>
+        </div>
+      </div>
+      <div id="trip-map"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
